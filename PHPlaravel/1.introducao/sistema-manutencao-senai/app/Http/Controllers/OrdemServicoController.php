@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use App\Models\Equipamento;
 use App\Models\OrdemServico;
 use Illuminate\Contracts\View\View;
@@ -41,30 +42,44 @@ class OrdemServicoController extends Controller
     /**
      * Valida os dados da requisicao e simula a persistencia da O.S.
      */
-    public function store(Request $request): RedirectResponse {
-        $request->validate([
-            'titulo'         => 'required|min:5',
-            'equipamento_id' => 'required|integer',
-            'prioridade'     => 'required|in:BAIXA,MEDIA,ALTA,CRITICA'
-        ]);
+    public function store(Request $request): RedirectResponse
+    {
+    $dados = $request->validate([
+        'titulo' => 'required|string|min:5|max:255',
+        'equipamento_id' => 'required|integer|exists:equipamentos,id',
+        'tipo' => 'required|in:PREVENTIVA,CORRETIVA,PREDITIVA',
+        'prioridade' => 'required|in:BAIXA,MEDIA,ALTA,CRITICA',
+        'tecnico' => 'required|string|max:255',
+        'prazo_limite' => 'required|date_format:Y-m-d|after_or_equal:today',
+    ]);
 
-        return redirect()->route('ordens.index')
-            ->with('mensagem_sucesso', 'Ordem de serviço registrada com sucesso!');
+    $dados['codigo'] = 'OS-' . Str::ulid();
+    $dados['status'] = 'ABERTA';
+    $dados['data_abertura'] = now();
+
+    OrdemServico::create($dados);
+
+    return redirect()->route('ordens.index')
+        ->with('mensagem_sucesso', 'Ordem de serviço registrada com sucesso!');
     }
 
     /**
      * Exibe a ficha tecnica completa da ordem de servico.
      */
-    public function show(string $codigo): View {
-        $ordem = OrdemServico::buscarPorCodigo($codigo);
-        abort_if(!$ordem, 404, 'Ordem de serviço não localizada.');
+    public function show(string $codigo): View
+    {
+    $ordem = OrdemServico::buscarPorCodigo($codigo);
 
-        $equipamento = Equipamento::buscarPorId($ordem->equipamentoId);
+    abort_if(!$ordem, 404, 'Ordem de serviço não localizada.');
 
-        return view('ordens.show', [
-            'ordem'       => $ordem,
-            'equipamento' => $equipamento,
-            'titulo'      => "Ficha da Ordem {$ordem->codigo}"
-        ]);
+    $equipamento = Equipamento::buscarPorId($ordem->equipamento_id);
+
+    return view('ordens.show', [
+        'ordem' => $ordem,
+        'equipamento' => $equipamento,
+        'titulo' => "Ficha da Ordem {$ordem->codigo}",
+    ]);
+
     }
-}
+
+}    

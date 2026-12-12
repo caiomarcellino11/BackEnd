@@ -16,9 +16,9 @@ return new class extends Migration
             $table->string('codigo');
             $table->string('titulo');
             $table->foreignId('equipamento_id')->constrained('equipamentos')->restrictOnDelete();
-            $table->string('tipo');
-            $table->string('prioridade');
-            $table->string('status');
+            $table->string('tipo', 20);
+            $table->string('prioridade', 20);
+            $table->string('status', 20)->default('ABERTA');
             $table->string('tecnico');
             $table->dateTime('data_abertura');
             $table->dateTime('prazo_limite')->nullable();

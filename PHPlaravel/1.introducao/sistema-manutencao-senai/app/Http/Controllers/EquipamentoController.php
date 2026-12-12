@@ -1,70 +1,88 @@
 <?php
+declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
 use App\Models\Equipamento;
-use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
-class EquipamentoController extends Controller
-{
+/**
+ * Controller CRUD para gerenciamento do catalogo de maquinas industriais.
+ */
+final class EquipamentoController extends Controller {
     /**
-     * Display a listing of the resource.
+     * Lista todos os equipamentos cadastrados no banco de dados.
      */
-    public function index(): View 
-    {
-     $equipamentos = Equipamento::todos();
+    public function index(): View {
         return view('equipamentos.index', [
-            'equipamentos' => $equipamentos,
-            'titulo'       => 'Parque de Máquinas e Equipamentos Industriais'
+            'equipamentos' => Equipamento::query()->latest()->get(),
+            'titulo'       => 'Parque de Máquinas e Equipamentos Industriais',
         ]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Exibe o formulario de cadastro de equipamento.
      */
-    public function create()
-    {
-        //
+    public function create(): View {
+        return view('equipamentos.create', [
+            'titulo' => 'Cadastrar Equipamento',
+        ]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Valida e persiste um novo equipamento no banco de dados.
      */
-    public function store(Request $request)
-    {
-        //
+    public function store(Request $request): RedirectResponse {
+        Equipamento::create($this->validar($request));
+
+        return redirect()->route('equipamentos.index')
+            ->with('mensagem_sucesso', 'Equipamento cadastrado com sucesso!');
     }
 
     /**
-     * Display the specified resource.
+     * Exibe o formulario de edicao de um equipamento existente.
      */
-    public function show(string $id)
-    {
-        //
+    public function edit(Equipamento $equipamento): View {
+        return view('equipamentos.edit', [
+            'equipamento' => $equipamento,
+            'titulo'      => 'Editar Equipamento',
+        ]);
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Valida e atualiza os dados do equipamento no banco de dados.
      */
-    public function edit(string $id)
-    {
-        //
+    public function update(Request $request, Equipamento $equipamento): RedirectResponse {
+        $equipamento->update($this->validar($request, $equipamento->id));
+
+        return redirect()->route('equipamentos.index')
+            ->with('mensagem_sucesso', 'Equipamento atualizado com sucesso!');
     }
 
     /**
-     * Update the specified resource in storage.
+     * Remove um equipamento do banco de dados.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function destroy(Equipamento $equipamento): RedirectResponse {
+        $equipamento->delete();
+
+        return redirect()->route('equipamentos.index')
+            ->with('mensagem_sucesso', 'Equipamento removido com sucesso!');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Centraliza as regras de validacao de equipamentos.
      */
-    public function destroy(string $id)
-    {
-        //
+    private function validar(Request $request, ?int $id = null): array {
+        $regraTag = 'required|string|max:255|unique:equipamentos,tag' . ($id ? ",{$id}" : '');
+
+        return $request->validate([
+            'tag'         => $regraTag,
+            'nome'        => 'required|string|max:255',
+            'setor'       => 'required|string|max:255',
+            'criticidade' => 'required|in:BAIXA,MEDIA,ALTA,CRITICA',
+            'status'      => 'required|in:OPERANDO,MANUTENCAO,PARADO',
+        ]);
     }
 }

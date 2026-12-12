@@ -16,8 +16,8 @@ return new class extends Migration
             $table-> string ('tag')->unique();
             $table-> string ('nome');
             $table-> string ('setor');
-            $table-> string ('criticidade');
-            $table-> string ('status');
+            $table-> string ('criticidade', 20);
+            $table-> string ('status', 20)->default('OPERANDO');
             $table->timestamps();//create_at
             //quando  atualizar uma informação
             //update_at

@@ -7,15 +7,15 @@ use App\Models\OrdemServico;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 
-class DahboardController extends Controller
+class DashboardController extends Controller
 {
-    //Display do apinel executivo e metricas do controle de manutenção
+    //Display do apinel executivo e metricas do controle de manutenÃ§Ã£o
     public function index(): View
     {
         $equipamentos = Equipamento::todos(); //criando um vetor com todos os euqipamento
-        $ordens = OrdemServico::todas(); //criando um vetor com todas as ordens de serviços
+        $ordens = OrdemServico::todas(); //criando um vetor com todas as ordens de serviÃ§os
 
-        //métricas
+        //mÃ©tricas
         $totalEquipamentos = count($equipamentos); //contando quanto equipamento tem no vetor acima
         $equipamentoOperando = count(array_filter($equipamentos, fn($e) => $e->status ==="OPERANDO" ));
         $ordensAbertas = count(array_filter($ordens, fn($o) => $o->status === "ABERTA"));
@@ -79,3 +79,4 @@ class DahboardController extends Controller
         //
     }
 }
+
