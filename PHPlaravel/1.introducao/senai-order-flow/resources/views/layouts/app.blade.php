@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,7 +41,8 @@
             font-weight: bold;
         }
 
-        nav a:hover, nav a.ativo {
+        nav a:hover,
+        nav a.ativo {
             color: #38bdf8;
         }
 
@@ -90,7 +92,8 @@
             font-size: 14px;
         }
 
-        th, td {
+        th,
+        td {
             padding: 12px;
             text-align: left;
             border-bottom: 1px solid #334155;
@@ -141,24 +144,78 @@
             font-size: 13px;
             margin-top: 40px;
         }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .erro {
+            color: #f87171;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .alerta-sucesso {
+            background: #166534;
+            color: #bbf7d0;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alerta-erro {
+            background: #991b1b;
+            color: #fecaca;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .imagem-produto {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: #0f172a;
+            border-radius: 5px;
+        }
     </style>
 
     @stack('styles')
 </head>
+
 <body>
 
     <header>
         <h1>SENAI Order Flow</h1>
 
         <nav>
-            <a href="{{ route('pedidos.index') }}"
-               class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">
+            <a href="{{ route('pedidos.index') }}" class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">
                 Pedidos e Cotações
             </a>
 
-            <a href="{{ route('clientes.index') }}"
-               class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">
+            <a href="{{ route('clientes.index') }}" class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">
                 Clientes e Crédito
+            </a>
+
+            <a href="{{ route('produtos.index') }}" class="{{ request()->routeIs('produtos.*') ? 'ativo' : '' }}">
+                Produtos
             </a>
         </nav>
     </header>
@@ -173,4 +230,5 @@
 
     @stack('scripts')
 </body>
+
 </html>

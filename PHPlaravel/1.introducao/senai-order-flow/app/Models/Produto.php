@@ -17,7 +17,8 @@ final class Produto extends Model
         'sku',
         'nome',
         'preco',
-        'estoque'
+        'estoque',
+        'imagem'
     ];
 
     // O produto pertence a uma categoria.
