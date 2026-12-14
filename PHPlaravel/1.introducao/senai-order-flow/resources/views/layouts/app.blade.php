@@ -145,6 +145,8 @@
             margin-top: 40px;
         }
 
+        /* Estilização dos formulários. */
+
         .form-group {
             margin-bottom: 18px;
         }
@@ -165,6 +167,8 @@
             border-radius: 5px;
             font-size: 14px;
         }
+
+        /* Mensagens de validação e feedback. */
 
         .erro {
             color: #f87171;
@@ -188,12 +192,52 @@
             margin-bottom: 20px;
         }
 
+        /* Imagens do catálogo de produtos. */
+
         .imagem-produto {
             width: 65px;
             height: 65px;
             object-fit: contain;
             background: #0f172a;
             border-radius: 5px;
+        }
+
+        /* Adaptação para dispositivos com telas menores. */
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 0;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            .filtros {
+                flex-wrap: wrap;
+            }
+
+            .grid-stats {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 
@@ -206,15 +250,18 @@
         <h1>SENAI Order Flow</h1>
 
         <nav>
-            <a href="{{ route('pedidos.index') }}" class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">
+            <a href="{{ route('pedidos.index') }}"
+               class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">
                 Pedidos e Cotações
             </a>
 
-            <a href="{{ route('clientes.index') }}" class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">
+            <a href="{{ route('clientes.index') }}"
+               class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">
                 Clientes e Crédito
             </a>
 
-            <a href="{{ route('produtos.index') }}" class="{{ request()->routeIs('produtos.*') ? 'ativo' : '' }}">
+            <a href="{{ route('produtos.index') }}"
+               class="{{ request()->routeIs('produtos.*') ? 'ativo' : '' }}">
                 Produtos
             </a>
         </nav>
